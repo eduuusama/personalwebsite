@@ -3,119 +3,133 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f5f5f4" />
     <title>Eduardo Samayoa - About</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <nav>
-        <button
-          class="menu-toggle"
-          aria-label="Toggle menu"
-          aria-expanded="false"
-          type="button"
-        >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/works">Works</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/contact">Contact</a></li>
-        </ul>
-      </nav>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-header__mark" href="/">Eduardo Samayoa</a>
+        <nav class="site-header__nav" aria-label="Main">
+          <ul>
+            <li><a href="/">Writing</a></li>
+            <li><a href="/works">Works</a></li>
+            <li><a href="/about">About</a></li>
+            <li class="nav-mobile-only"><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn--primary site-header__cta" href="/contact">Get in touch</a>
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">Menu</button>
+      </div>
     </header>
 
-    <main class="about-container">
-      <div class="about-content">
-        <section class="intro">
-          <p>
-            I'm Eduardo Samayoa—a visionary creator, inventor, and designer
-            driven by innovation.
-          </p>
-          <p>
-            Across diverse industries, I've led with strategic vision, leaving
-            my mark as an entrepreneur. My passion for impactful product
-            experiences fuels me to push boundaries and shape the future of work
-            and design.
-          </p>
-          <p>
-            We live in an age that a new technology has the potential to
-            redefine the human experience.
-          </p>
-          <span class="link-cv">Link to CV</span>
-        </section>
-
-        <section class="notable-investors">
-          <h2>Notable Investors:</h2>
-          <div class="investor-grid">
-            <div class="investor">
-              <h3>Craft Ventures</h3>
-              <p>San Francisco - As Founding Team for<br />Genie AI</p>
-            </div>
-            <div class="investor">
-              <h3>Puente Ventures</h3>
-              <p>Chicago/MexicoCity-As CEO & Founder<br />simplo</p>
-            </div>
+    <main>
+      <section class="container about-hero">
+        <div class="about-hero__text">
+          <p class="eyebrow reveal">About</p>
+          <h1 class="h2 reveal" style="--i: 1">I'm Eduardo Samayoa, a creator, inventor and designer driven by innovation.</h1>
+          <div class="body-l reveal" style="--i: 2">
+            <p class="lede">Across diverse industries, I've led with strategic vision, leaving my mark as an entrepreneur. My passion for impactful product experiences fuels me to push boundaries and shape the future of work and design.</p>
+            <p>We live in an age that a new technology has the potential to redefine the human experience.</p>
           </div>
-        </section>
+        </div>
+        <div class="portrait reveal" style="--i: 2">
+          <img src="images/foto edu3.png" alt="Eduardo Samayoa" />
+        </div>
+      </section>
 
-        <section class="awards-press">
-          <h2>Awards and Press</h2>
-          <div class="awards-grid">
-            <div class="award">
-              <h3>Yahoo Finance: NVIDIA Inception Program Acceptance</h3>
-              <p>For Genie AI</p>
-            </div>
-            <div class="award">
-              <h3>Google Startup Program Approval</h3>
-              <p>For Genie AI</p>
-            </div>
-            <div class="award">
-              <h3>Podcast Interview @ Zuper</h3>
-              <p>For simplo</p>
-            </div>
-            <div class="award">
-              <h3>Second on Product Hunt</h3>
-              <p>For Genie AI</p>
-            </div>
-            <div class="award">
-              <h3>Tech de Monterrey Speaker</h3>
-              <p>For simplo</p>
-            </div>
-            <div class="award">
-              <h3>Times Square Publication with Brex</h3>
-              <p>For Genie AI</p>
-            </div>
-          </div>
-        </section>
-      </div>
+      <section class="container section">
+        <div class="split">
+          <h2 class="h3 split__label">Notable investors</h2>
+          <ul class="rows reveal">
+            <li class="row">
+              <span class="h3">Craft Ventures</span>
+              <span class="row__meta">San Francisco. As founding team for Genie AI</span>
+            </li>
+            <li class="row">
+              <span class="h3">Puente Ventures</span>
+              <span class="row__meta">Chicago and Mexico City. As CEO and founder of simplo</span>
+            </li>
+          </ul>
+        </div>
+      </section>
 
-      <div class="profile-image">
-        <img src="images/foto edu3.png" alt="Eduardo Samayoa" />
-      </div>
+      <section class="container section">
+        <div class="split">
+          <h2 class="h3 split__label">Awards and press</h2>
+          <ul class="rows reveal">
+            <li class="row">
+              <span class="h3">Yahoo Finance: NVIDIA Inception Program Acceptance</span>
+              <span class="row__meta">For Genie AI</span>
+            </li>
+            <li class="row">
+              <span class="h3">Google Startup Program Approval</span>
+              <span class="row__meta">For Genie AI</span>
+            </li>
+            <li class="row">
+              <span class="h3">Podcast Interview @ Zuper</span>
+              <span class="row__meta">For simplo</span>
+            </li>
+            <li class="row">
+              <span class="h3">Second on Product Hunt</span>
+              <span class="row__meta">For Genie AI</span>
+            </li>
+            <li class="row">
+              <span class="h3">Tech de Monterrey Speaker</span>
+              <span class="row__meta">For simplo</span>
+            </li>
+            <li class="row">
+              <span class="h3">Times Square Publication with Brex</span>
+              <span class="row__meta">For Genie AI</span>
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <a class="site-footer__mark" href="/">Eduardo Samayoa</a>
+        <div class="site-footer__cols">
+          <div>
+            <div class="site-footer__head">Writing</div>
+            <ul>
+              <li><a href="/#writing">All essays</a></li>
+              <li><a href="/about">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="site-footer__head">Works</div>
+            <ul>
+              <li><a href="https://www.thinkr.pro">thinkr</a></li>
+              <li><a href="https://sender8.com">Sender8</a></li>
+              <li><a href="https://aura-running.com">Aura Running</a></li>
+              <li><a href="https://eightyeightsupply.com">Eighty Eight Supply</a></li>
+              <li><a href="https://aiclear.org">AI Clear</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="site-footer__head">Contact</div>
+            <ul>
+              <li><a href="/contact">Email</a></li>
+              <li><a href="https://www.linkedin.com/in/edu-samayoa1/">LinkedIn</a></li>
+              <li><a href="https://twitter.com/eduardo_samayoa">X</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__meta">
+          <span>&copy; 2026 Eduardo Samayoa</span>
+          <span>Mexico City and San Francisco</span>
+        </div>
+      </div>
+    </footer>
 
     <script src="js/menu.js"></script>
   </body>

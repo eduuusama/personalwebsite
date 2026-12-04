@@ -1,38 +1,63 @@
-// Hamburger menu functionality
+// Site behaviour: mobile menu, current page, sticky header state, scroll reveal.
+document.documentElement.classList.add('js');
+
 document.addEventListener('DOMContentLoaded', () => {
-    const menuToggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('nav ul');
-    const body = document.body;
+  const header = document.querySelector('.site-header');
+  const menuToggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.site-header__nav ul');
+  const body = document.body;
 
-    // Toggle menu
+  // Mark the current page in the nav
+  const here = window.location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  document.querySelectorAll('.site-header__nav a').forEach((a) => {
+    const target = new URL(a.getAttribute('href'), window.location.href).pathname
+      .replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
+    const inPost = /\/posts\//.test(window.location.pathname) && target === '/';
+    if (target === here || inPost) a.setAttribute('aria-current', 'page');
+  });
+
+  // Mobile menu
+  const setMenu = (open) => {
+    if (!nav || !menuToggle) return;
+    nav.classList.toggle('active', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.textContent = open ? 'Close' : 'Menu';
+    body.style.overflow = open ? 'hidden' : '';
+  };
+
+  if (menuToggle && nav) {
     menuToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        nav.classList.toggle('active');
-        menuToggle.classList.toggle('active');
-        const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-        menuToggle.setAttribute('aria-expanded', !isExpanded);
-        
-        // Prevent body scrolling when menu is open
-        body.style.overflow = isExpanded ? 'auto' : 'hidden';
+      e.stopPropagation();
+      setMenu(!nav.classList.contains('active'));
     });
-
-    // Close menu when clicking outside
     document.addEventListener('click', (e) => {
-        if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
-            nav.classList.remove('active');
-            menuToggle.classList.remove('active');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            body.style.overflow = 'auto';
-        }
+      if (nav.classList.contains('active') && !nav.contains(e.target)) setMenu(false);
     });
-
-    // Close menu when pressing escape key
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && nav.classList.contains('active')) {
-            nav.classList.remove('active');
-            menuToggle.classList.remove('active');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            body.style.overflow = 'auto';
-        }
+      if (e.key === 'Escape') setMenu(false);
     });
-}); 
+  }
+
+  // Header turns to glass once the page scrolls
+  if (header) {
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Scroll reveal
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-visible'));
+  }
+});

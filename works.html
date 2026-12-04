@@ -3,75 +3,134 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f5f5f4" />
     <title>Works | Eduardo Samayoa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <nav>
-        <button
-          class="menu-toggle"
-          aria-label="Toggle menu"
-          aria-expanded="false"
-          type="button"
-        >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/works">Works</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/contact">Contact</a></li>
-        </ul>
-      </nav>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-header__mark" href="/">Eduardo Samayoa</a>
+        <nav class="site-header__nav" aria-label="Main">
+          <ul>
+            <li><a href="/">Writing</a></li>
+            <li><a href="/works">Works</a></li>
+            <li><a href="/about">About</a></li>
+            <li class="nav-mobile-only"><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn--primary site-header__cta" href="/contact">Get in touch</a>
+        <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" type="button">Menu</button>
+      </div>
     </header>
 
     <main>
-      <h1>Works</h1>
-      <section class="works-list">
-        <article>
-          <h2>
-            <a href="https://www.thinkr.pro">thinkr</a>
-          </h2>
-          <div class="project-description">
-            <p>
-              Automating ecommerce operations through AI agents. With one-click
-              approval, merchants can automate inventory management, marketing
-              campaigns, and other routine tasks.
-            </p>
-            <img
-              src="images/hero_image.png"
-              alt="thinkr platform interface"
-              style="max-width: 100%; margin-top: 20px; display: block"
-            />
-          </div>
-        </article>
+      <section class="container page-head">
+        <p class="eyebrow reveal">Works</p>
+        <h1 class="h1 reveal" style="--i: 1">Things I have built</h1>
+        <p class="page-head__desc body-l reveal" style="--i: 2">Companies and products across AI, ecommerce and consumer goods.</p>
+      </section>
+
+      <section class="container section">
+        <div class="intro reveal">
+          <p class="eyebrow">thinkr</p>
+          <h2 class="h2">AI agents for ecommerce operations</h2>
+          <p class="intro__desc">Automating ecommerce operations through AI agents. With one-click approval, merchants can automate inventory management, marketing campaigns, and other routine tasks.</p>
+          <a class="btn btn--primary" href="https://www.thinkr.pro">Visit thinkr.pro</a>
+        </div>
+        <div class="media reveal">
+          <img src="images/hero_image.png" alt="thinkr platform interface" />
+        </div>
+      </section>
+
+      <section class="container section">
+        <div class="intro reveal">
+          <h2 class="h2">Sender8</h2>
+          <a class="btn btn--primary" href="https://sender8.com">Visit sender8.com</a>
+        </div>
+        <div class="media media--empty reveal">
+          <!-- Image for Sender8 coming soon -->
+        </div>
+      </section>
+
+      <section class="container section">
+        <div class="intro reveal">
+          <p class="eyebrow">Aura Running</p>
+          <h2 class="h2">Anti-chafe balm for long distance runners</h2>
+          <p class="intro__desc">Sweat-proof skin protection engineered for marathons and ultras, plus post-run skin barrier recovery.</p>
+          <a class="btn btn--primary" href="https://aura-running.com">Visit aura-running.com</a>
+        </div>
+        <div class="media media--empty reveal">
+          <!-- Image for Aura Running coming soon -->
+        </div>
+      </section>
+
+      <section class="container section">
+        <div class="intro reveal">
+          <p class="eyebrow">Eighty Eight Supply</p>
+          <h2 class="h2">Heavyweight turntable slipmats</h2>
+          <p class="intro__desc">Record player slipmats in 21oz felt and cork platter mats, designed and made in New York City.</p>
+          <a class="btn btn--primary" href="https://eightyeightsupply.com">Visit eightyeightsupply.com</a>
+        </div>
+        <div class="media media--empty reveal">
+          <!-- Image for Eighty Eight Supply coming soon -->
+        </div>
+      </section>
+
+      <section class="container section">
+        <div class="intro reveal">
+          <p class="eyebrow">AI Clear</p>
+          <h2 class="h2">The independent AI transparency rating agency</h2>
+          <p class="intro__desc">Free public scores on a published 48-criteria rubric, anchored to NIST AI RMF, ISO/IEC 42001 and the EU AI Act.</p>
+          <a class="btn btn--primary" href="https://aiclear.org">Visit aiclear.org</a>
+        </div>
+        <div class="media media--empty reveal">
+          <!-- Image for AI Clear coming soon -->
+        </div>
       </section>
     </main>
 
-    <footer>
-      <p>&copy; 2024</p>
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <a class="site-footer__mark" href="/">Eduardo Samayoa</a>
+        <div class="site-footer__cols">
+          <div>
+            <div class="site-footer__head">Writing</div>
+            <ul>
+              <li><a href="/#writing">All essays</a></li>
+              <li><a href="/about">About</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="site-footer__head">Works</div>
+            <ul>
+              <li><a href="https://www.thinkr.pro">thinkr</a></li>
+              <li><a href="https://sender8.com">Sender8</a></li>
+              <li><a href="https://aura-running.com">Aura Running</a></li>
+              <li><a href="https://eightyeightsupply.com">Eighty Eight Supply</a></li>
+              <li><a href="https://aiclear.org">AI Clear</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="site-footer__head">Contact</div>
+            <ul>
+              <li><a href="/contact">Email</a></li>
+              <li><a href="https://www.linkedin.com/in/edu-samayoa1/">LinkedIn</a></li>
+              <li><a href="https://twitter.com/eduardo_samayoa">X</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="site-footer__meta">
+          <span>&copy; 2026 Eduardo Samayoa</span>
+          <span>Mexico City and San Francisco</span>
+        </div>
+      </div>
     </footer>
 
     <script src="js/menu.js"></script>
